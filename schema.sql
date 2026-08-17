@@ -1,0 +1,53 @@
+create table lead_providers (
+  name text primary key
+);
+
+create table contracts (
+  name text primary key,
+  lead_provider_name text references lead_providers(name)
+  /*
+   * we should probably hold the contract's boundary dates and
+   * ensure related registration_periods exist within them:
+   *
+   * - monthly service fee
+   * - number of payment periods
+   * - per participant price
+   * - service fee installments
+   * - service fee percentage
+   * - targeted delivery funding per participant
+   *
+   * also, recruitment target could be held at:
+   *
+   * - the contract level (how many teachers do we aim to recruit
+   *   for the entirity of this contract?)
+   * - the registration period (how many teachers do we aim to
+   *   recruit in just this reg period)
+   * - perhaps both?
+   */
+);
+
+create table courses (
+  name text primary key
+);
+
+create table teachers (
+  name text primary key
+);
+
+create table schools (
+  name text primary key
+);
+
+create table registration_periods (
+  id integer primary key,
+  contract_name text references contracts(name),
+  course_name text references courses(name),
+  start_date date not null,
+  finish_date date
+);
+
+create table applications (
+  id integer primary key,
+  registration_period_id integer references registration_periods(id),
+  teacher_name text references teachers(name) 
+)
