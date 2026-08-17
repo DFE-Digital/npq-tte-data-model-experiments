@@ -44,6 +44,15 @@ create table registration_periods (
   course_name text references courses(name),
   start_date date not null,
   finish_date date
+  /*
+  * we could also hold a recruitment target per registration
+  * period; this would allow us to set targets per course
+  * on a given contract
+  *
+  * if a course has multiple registration periods on a single
+  * contract we'd probably want to combine them or model the
+  * targets slightly differently
+  */
 );
 
 create table applications (
