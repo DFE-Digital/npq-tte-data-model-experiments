@@ -1,7 +1,7 @@
-insert into courses (name)
-values ('Serve and volley'),
-       ('Footwork and agility'),
-       ('Technique');
+insert into courses (name,      enforce_declaration_order, required_declarations)
+values ('Serve and volley',     true,                      '{"started", "completed"}'),
+       ('Footwork and agility', true,                      '{"started", "retained-1", "retained-2", "completed"}'),
+       ('Technique',            false,                     '{"started", "completed"}');
 
 insert into lead_providers (name)
 values ('Lead provider A'),

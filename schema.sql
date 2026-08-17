@@ -26,8 +26,19 @@ create table contracts (
    */
 );
 
+create type declaration_type AS enum ('started', 'retained-1', 'retained-2', 'completed');
+
 create table courses (
-  name text primary key
+  name text primary key,
+  required_declarations declaration_type[],
+
+  /*
+   * enforce_declaration_order came up in the discussion as a course-level
+   * setting for only allowing sequential declarations
+   *
+   * if we use an extra API parameter it might not be required though
+   */
+  enforce_declaration_order boolean default true
 );
 
 create table teachers (
