@@ -41,6 +41,21 @@ create table courses (
   enforce_declaration_order boolean default true
 );
 
+create table course_contracts (
+  id serial primary key,
+  contract_name text references contracts(name),
+  course_name text references courses(name)
+  /*
+  * we could also hold a recruitment target per registration
+  * period; this would allow us to set targets per course
+  * on a given contract
+  *
+  * if a course has multiple registration periods on a single
+  * contract we'd probably want to combine them or model the
+  * targets slightly differently
+  */
+);
+
 create table teachers (
   name text primary key
 );
@@ -51,19 +66,9 @@ create table schools (
 
 create table registration_periods (
   id integer primary key,
-  contract_name text references contracts(name),
-  course_name text references courses(name),
+  course_contract_id integer references course_contracts(id),
   start_date date not null,
   finish_date date
-  /*
-  * we could also hold a recruitment target per registration
-  * period; this would allow us to set targets per course
-  * on a given contract
-  *
-  * if a course has multiple registration periods on a single
-  * contract we'd probably want to combine them or model the
-  * targets slightly differently
-  */
 );
 
 create table applications (

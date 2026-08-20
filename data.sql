@@ -23,12 +23,17 @@ insert into contracts
 values
   ('Lead provider A - 2026', 'Lead provider A');
 
-insert into registration_periods
-  (id, contract_name,            course_name,        start_date,   finish_date)
+insert into course_contracts
+  (id, contract_name,            course_name)
 values
-  -- 2 reg periods for the same course under the same contract
-  (1, 'Lead provider A - 2026', 'Serve and volley', '2026-03-01', '2026-06-01'),
-  (2, 'Lead provider A - 2026', 'Serve and volley', '2026-09-01', '2026-12-01');
+  (1,  'Lead provider A - 2026', 'Serve and volley'),
+  (2,  'Lead provider A - 2026', 'Footwork and agility');
+
+insert into registration_periods
+  (id, start_date,  finish_date)
+values
+  (1, '2026-03-01', '2026-06-01'),
+  (2, '2026-09-01', '2026-12-01');
 
 
 insert into applications
