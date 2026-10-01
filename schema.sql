@@ -41,7 +41,7 @@ create table courses (
   enforce_declaration_order boolean default true
 );
 
-create table course_contracts (
+create table contract_courses (
   id serial primary key,
   contract_name text references contracts(name),
   course_name text references courses(name)
@@ -60,13 +60,19 @@ create table teachers (
   name text primary key
 );
 
-create table schools (
+create table accounts (
+  email text primary key,
+  teacher_name text references teachers(name),
+  scheme text default 'get-an-identity'
+);
+
+create table institutions (
   name text primary key
 );
 
 create table registration_periods (
   id integer primary key,
-  course_contract_id integer references course_contracts(id),
+  contract_course_id integer references contract_courses(id),
   start_date date not null,
   finish_date date
 );
@@ -74,5 +80,6 @@ create table registration_periods (
 create table applications (
   id integer primary key,
   registration_period_id integer references registration_periods(id),
-  teacher_name text references teachers(name) 
+  teacher_name text references teachers(name),
+  institution_name text references institutions(name)
 )
