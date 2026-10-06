@@ -1,3 +1,5 @@
+insert into academic_years (year) values (2026);
+
 insert into lead_providers (name)
 values ('Ambition Institute'),
        ('Best Practice Network'),
@@ -26,9 +28,9 @@ values
   ('Pete Sampras', 'pete.sampras@gmail.com');
 
 insert into contracts
-  (name,   lead_provider_name)
+  (name,   lead_provider_name, academic_year)
 values
-  ('LLSE - 2026', 'LLSE');
+  ('LLSE - 2026', 'LLSE',      2026);
 
 insert into contract_courses
   (id, contract_name,            course)

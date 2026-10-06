@@ -1,10 +1,15 @@
+create table academic_years (
+  year integer primary key
+);
+
 create table lead_providers (
   name text primary key
 );
 
 create table contracts (
   name text primary key,
-  lead_provider_name text references lead_providers(name)
+  lead_provider_name text references lead_providers(name),
+  academic_year integer references academic_years(year) not null
   /*
    * we should probably hold the contract's boundary dates and
    * ensure related registration_periods exist within them:
