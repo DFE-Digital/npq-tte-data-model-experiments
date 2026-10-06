@@ -26,25 +26,17 @@ create table contracts (
    */
 );
 
-create type declaration_type AS enum ('started', 'retained-1', 'retained-2', 'completed');
-
-create table courses (
-  name text primary key,
-  required_declarations declaration_type[],
-
-  /*
-   * enforce_declaration_order came up in the discussion as a course-level
-   * setting for only allowing sequential declarations
-   *
-   * if we use an extra API parameter it might not be required though
-   */
-  enforce_declaration_order boolean default true
+create type declaration_type as enum ('started', 'retained-1', 'retained-2', 'completed');
+create type course as enum (
+  'npq-leading-teacher-development',
+  'npq-early-years-leadership',
+  'tte-excellence-in-reception-teaching'
 );
 
 create table contract_courses (
   id serial primary key,
-  contract_name text references contracts(name),
-  course_name text references courses(name)
+  contract_name text references contracts(name) not null,
+  course course not null
   /*
   * we could also hold a recruitment target per registration
   * period; this would allow us to set targets per course

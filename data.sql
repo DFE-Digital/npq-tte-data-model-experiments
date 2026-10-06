@@ -1,8 +1,3 @@
-insert into courses (name,                  enforce_declaration_order, required_declarations)
-values ('Leading teacher development',      true,                      '{"started", "completed"}'),
-       ('Early years leadership',           true,                      '{"started", "retained-1", "retained-2", "completed"}'),
-       ('Excellence in reception teaching', false,                     '{"started", "completed"}');
-
 insert into lead_providers (name)
 values ('Lead provider A'),
        ('Lead provider B'),
@@ -33,10 +28,10 @@ values
   ('Lead provider A - 2026', 'Lead provider A');
 
 insert into contract_courses
-  (id, contract_name,            course_name)
+  (id, contract_name,            course)
 values
-  (1,  'Lead provider A - 2026', 'Leading teacher development'),
-  (2,  'Lead provider A - 2026', 'Early years leadership');
+  (1,  'Lead provider A - 2026', 'npq-leading-teacher-development'),
+  (2,  'Lead provider A - 2026', 'npq-early-years-leadership');
 
 insert into registration_periods
   (id, start_date,  finish_date)
