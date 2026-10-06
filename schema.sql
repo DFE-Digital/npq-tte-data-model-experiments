@@ -32,6 +32,7 @@ create type course as enum (
   'npq-early-years-leadership',
   'tte-excellence-in-reception-teaching'
 );
+create type application_status as enum ('pending', 'accepted', 'started', 'rejected', 'completed', 'deferred', 'withdrawn');
 
 create table contract_courses (
   id serial primary key,
@@ -73,5 +74,6 @@ create table applications (
   id integer primary key,
   registration_period_id integer references registration_periods(id),
   teacher_name text references teachers(name),
-  institution_name text references institutions(name)
+  institution_name text references institutions(name),
+  status application_status default 'pending'
 )
