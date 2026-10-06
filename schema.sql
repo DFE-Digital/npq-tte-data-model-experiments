@@ -38,15 +38,17 @@ create table contract_courses (
   id serial primary key,
   contract_name text references contracts(name) not null,
   course course not null
-  /*
-  * we could also hold a recruitment target per registration
-  * period; this would allow us to set targets per course
-  * on a given contract
-  *
-  * if a course has multiple registration periods on a single
-  * contract we'd probably want to combine them or model the
-  * targets slightly differently
-  */
+);
+
+/* does the funding cap belong to the registration
+ * period or the contract_course? It could be either;
+ * hopefully not both
+ */
+create table registration_periods (
+  id integer primary key,
+  contract_course_id integer references contract_courses(id),
+  start_date date not null,
+  finish_date date
 );
 
 create table teachers (
@@ -61,13 +63,6 @@ create table accounts (
 
 create table institutions (
   name text primary key
-);
-
-create table registration_periods (
-  id integer primary key,
-  contract_course_id integer references contract_courses(id),
-  start_date date not null,
-  finish_date date
 );
 
 create table applications (

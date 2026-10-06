@@ -1,7 +1,10 @@
 insert into lead_providers (name)
-values ('Lead provider A'),
-       ('Lead provider B'),
-       ('Lead provider C');
+values ('Ambition Institute'),
+       ('Best Practice Network'),
+       ('Church of England'),
+       ('LLSE'),
+       ('National Institute of Teaching'),
+       ('University College London (UCL) Institute of Education');
 
 insert into institutions (name)
 values ('Grange Hill'),
@@ -23,21 +26,21 @@ values
   ('Pete Sampras', 'pete.sampras@gmail.com');
 
 insert into contracts
-  (name,                     lead_provider_name)
+  (name,   lead_provider_name)
 values
-  ('Lead provider A - 2026', 'Lead provider A');
+  ('LLSE - 2026', 'LLSE');
 
 insert into contract_courses
   (id, contract_name,            course)
 values
-  (1,  'Lead provider A - 2026', 'npq-leading-teacher-development'),
-  (2,  'Lead provider A - 2026', 'npq-early-years-leadership');
+  (1,  'LLSE - 2026', 'npq-leading-teacher-development'),
+  (2,  'LLSE - 2026', 'npq-early-years-leadership');
 
 insert into registration_periods
   (id, start_date,  finish_date)
 values
-  (1, '2026-03-01', '2026-06-01'),
-  (2, '2026-09-01', '2026-12-01');
+  (1, '2026-07-06', '2026-11-30'),
+  (2, '2026-10-02', null);
 
 insert into applications
   (id,  registration_period_id,  teacher_name,      institution_name)
