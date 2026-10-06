@@ -6,6 +6,15 @@ create table lead_providers (
   name text primary key
 );
 
+create table delivery_partners (
+  name text primary key
+);
+
+create table partnerships (
+  lead_provider_name text references lead_providers(name),
+  delivery_partner_name text references delivery_partners(name)
+);
+
 create table contracts (
   name text primary key,
   lead_provider_name text references lead_providers(name),

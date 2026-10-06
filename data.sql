@@ -8,6 +8,21 @@ values ('Ambition Institute'),
        ('National Institute of Teaching'),
        ('University College London (UCL) Institute of Education');
 
+insert into delivery_partners (name)
+values ('Test 1 TSH'),
+       ('Test 2 TSH'),
+       ('Test 3 TSH'),
+       ('Test 4 TSH'),
+       ('Test 5 TSH');
+
+insert into partnerships
+  (lead_provider_name,               delivery_partner_name)
+values
+  ('LLSE',                           'Test 1 TSH'),
+  ('LLSE',                           'Test 2 TSH'),
+  ('National Institute of Teaching', 'Test 2 TSH'),
+  ('National Institute of Teaching', 'Test 2 TSH');
+
 insert into institutions (name)
 values ('Grange Hill'),
        ('Bayside High School'),
